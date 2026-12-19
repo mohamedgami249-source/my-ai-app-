@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نتيجة علامتك — BrandForge</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Tajawal:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; }
+    .sidebar { padding-top: 32px; }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">BrandForge</a>
+      <div class="nav-links">
+        <a href="create.html" class="btn btn-outline btn-sm">إنشاء جديد</a>
+        <button class="btn btn-outline btn-sm" id="shareBtn">مشاركة النتيجة</button>
+        <button class="btn btn-primary btn-sm" id="downloadPdf">تحميل PDF</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="result-layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <section class="result-content" id="resultContent">
+      <div class="loading" id="loading">جارٍ توليد ملفك…</div>
+    </section>
+  </main>
+
+  <!-- 1. مكتبة PDF أولاً -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <!-- 2. مولّد البيانات -->
+  <script src="js/prompts.js"></script>
+  <!-- 3. منطق صفحة النتائج -->
+  <script src="js/result.js"></script>
+
+  <!-- 4. منطق زر المشاركة (مستقل) -->
+  <script>
+    document.getElementById('shareBtn').addEventListener('click', async () => {
+      const shareData = {
+        title: 'BrandForge — ملف علامتي التجارية',
+        text: 'أنشأت ملف علامتي التجارية المتكامل عبر BrandForge!',
+        url: window.location.href
+      };
+      try {
+        if (navigator.share) {
+          await navigator.share(shareData);
+        } else {
+          await navigator.clipboard.writeText(window.location.href);
+          alert('تم نسخ رابط النتيجة ✓');
+        }
+      } catch (err) {
+        console.log('تم إلغاء المشاركة');
+      }
+    });
+  </script>
+
+</body>
+</html>

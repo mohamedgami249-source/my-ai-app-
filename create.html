@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أنشئ علامتك — BrandForge</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Tajawal:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">BrandForge</a>
+      <a href="index.html" class="btn btn-outline btn-sm">العودة للرئيسية</a>
+    </div>
+  </nav>
+
+  <main class="wizard-container">
+    <div class="progress">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <span class="progress-text" id="progressText">الخطوة 1 من 5</span>
+
+    <form id="wizardForm" class="wizard-card">
+
+      <div class="wizard-step active" data-step="1">
+        <h2>ما مجال علامتك؟</h2>
+        <div class="industry-grid">
+          <label class="industry-option"><input type="radio" name="industry" value="أزياء" required><span>أزياء</span></label>
+          <label class="industry-option"><input type="radio" name="industry" value="عطور"><span>عطور</span></label>
+          <label class="industry-option"><input type="radio" name="industry" value="تجميل"><span>تجميل</span></label>
+          <label class="industry-option"><input type="radio" name="industry" value="طعام"><span>طعام</span></label>
+          <label class="industry-option"><input type="radio" name="industry" value="إكسسوارات"><span>إكسسوارات</span></label>
+          <label class="industry-option"><input type="radio" name="industry" value="خدمات"><span>خدمات</span></label>
+        </div>
+      </div>
+
+      <div class="wizard-step" data-step="2">
+        <h2>ما اسم علامتك؟</h2>
+        <input type="text" name="brandName" id="brandName" placeholder="مثال: نُخبة" required>
+        <button type="button" class="btn btn-outline btn-sm" id="suggestNames">اقترح لي أسماء ✨</button>
+        <div id="nameSuggestions" class="suggestions"></div>
+      </div>
+
+      <div class="wizard-step" data-step="3">
+        <h2>أخبرنا عن سوقك</h2>
+        <input type="text" name="country" id="country" placeholder="الدولة (مثال: السعودية)" required>
+        <input type="text" name="audience" id="audience" placeholder="الجمهور (مثال: نساء 25–40)" required>
+      </div>
+
+      <div class="wizard-step" data-step="4">
+        <h2>ما نبرة علامتك؟</h2>
+        <div class="tone-grid">
+          <label class="tone-option"><input type="radio" name="tone" value="فاخرة" required><span>فاخرة</span></label>
+          <label class="tone-option"><input type="radio" name="tone" value="شبابية"><span>شبابية</span></label>
+          <label class="tone-option"><input type="radio" name="tone" value="عملية"><span>عملية</span></label>
+          <label class="tone-option"><input type="radio" name="tone" value="ودّية"><span>ودّية</span></label>
+          <label class="tone-option"><input type="radio" name="tone" value="جريئة"><span>جريئة</span></label>
+        </div>
+      </div>
+
+      <div class="wizard-step" data-step="5">
+        <h2>ما ميزانيتك التقريبية؟</h2>
+        <select name="budget" id="budget" required>
+          <option value="">اختر الميزانية</option>
+          <option value="أقل من 1000$">أقل من 1000$</option>
+          <option value="1000–5000$">1000–5000$</option>
+          <option value="5000–20000$">5000–20000$</option>
+          <option value="أكثر من 20000$">أكثر من 20000$</option>
+        </select>
+      </div>
+
+      <div class="wizard-actions">
+        <button type="button" class="btn btn-outline" id="prevBtn" disabled>رجوع</button>
+        <button type="button" class="btn btn-primary" id="nextBtn">التالي →</button>
+        <button type="submit" class="btn btn-primary hidden" id="submitBtn">أنشئ الهوية</button>
+      </div>
+
+    </form>
+  </main>
+
+  <script src="js/wizard.js"></script>
+</body>
+</html>
